@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>🎁 Special Present 🎁</title>
+  <style>
+    body {
+      background: url('background.jpg') center/cover no-repeat;
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .present-container {
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform-origin: center;
+    }
+
+    .present-container:hover {
+      transform: scale(1.1) rotate(2deg);
+      filter: drop-shadow(0 0 20px rgba(105, 170, 255, 0.5));
+    }
+
+    .gift-box {
+      width: 350px;
+      height: 240px;
+      background: url('chest.png') center/cover no-repeat;
+      border: none;
+      position: relative;
+      animation: float 3s ease-in-out infinite, wiggle 4s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .open-text {
+      position: absolute;
+      bottom: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #0e944a;
+      font-size: 1.4em;
+      font-weight: bold;
+      text-shadow: 
+        2px 2px 0px #fff,
+        -1px -1px 0px #fff,
+        1px -1px 0px #fff,
+        -1px 1px 0px #fff,
+        0 4px 8px rgba(13, 160, 79, 0.699);
+      animation: bounce 1.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 5px rgba(20, 255, 137, 0.5));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(1deg); }
+      50% { transform: translateY(-5px) rotate(0deg); }
+      75% { transform: translateY(-12px) rotate(-1deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(1deg); }
+      75% { transform: rotate(-1deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { 
+        transform: translateX(-50%) translateY(0px) scale(1);
+      }
+      50% { 
+        transform: translateX(-50%) translateY(-10px) scale(1.05);
+      }
+    }
+
+    .celebration {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+    }
+
+    .birthday-title {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #0cb645;
+      font-size: 3.2em;
+      font-weight: bold;
+      text-shadow: 
+        3px 3px 0px #fff,
+        -2px -2px 0px #fff,
+        2px -2px 0px #fff,
+        -2px 2px 0px #fff,
+        0 6px 12px rgba(11, 121, 172, 0.678);
+      animation: slideDown 1s ease-out, titlePulse 2s ease-in-out infinite 1s;
+      z-index: 1001;
+      filter: drop-shadow(0 0 10px rgba(20, 161, 255, 0.6));
+    }
+
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 420px;
+      height: 500px;
+      background: url('letter.png') center/cover no-repeat;
+      background-size: 100% 100%;
+      padding: 80px 60px 60px 60px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #2c3e50;
+      animation: revealLetter 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) 2.5s forwards;
+      z-index: 1001;
+      overflow: hidden;
+    }
+
+    .letter h3 {
+      color: #e91e63;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+      text-align: center;
+      text-shadow: 1px 1px 2px rgba(233, 30, 99, 0.3);
+      animation: letterTitleWiggle 3s ease-in-out infinite;
+    }
+    .rain {
+    position: absolute;
+    top: -200px; /* daha yukarıdan başlasın */
+    left: 0;
+    font-size: 3em;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 999;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .rain img {
+    width: 150px;   /* boyutu büyüttüm */
+    height: 150px;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 
+        0 0 0 3px #69ff96,
+        0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    @keyframes fall {
+    0% { 
+        transform: translateY(0) scale(1); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(110vh) scale(1); /* sadece düz düşsün */
+        opacity: 0; 
+    }
+    }
+
+
+    @keyframes photoSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes slideDown {
+      0% {
+        transform: translateX(-50%) translateY(-80px) rotate(-10deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(-50%) translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes revealLetter {
+      0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-10deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { 
+        transform: translateX(-50%) scale(1); 
+      }
+      50% { 
+        transform: translateX(-50%) scale(1.05); 
+      }
+    }
+
+    @keyframes letterTitleWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(1deg); }
+      75% { transform: rotate(-1deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="present-container" onclick="openPresent()">
+    <div class="gift-box"></div>
+    <div class="open-text">✨ Aç Beni ✨</div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <div class="birthday-title">🎉 Happy Birthday, Derin! 🎉</div>
+    
+    <div class="letter">
+      <h3>💕 Sevgili Derin 💕</h3>
+      <p>Doğum günün kutlu olsun! Her zaman çok havalı bulduğum çok boss biri oldun. Seninle hep çok eğlendim ve güzel vakit geçirdim. Gerçekten seni iyi ki tanımışım!</p>
+      <p>Bu yeni yaşında da birlikte bir sürü güzel anı biriktileim! Seni çooook sevmekteyimm 🌟</p>
+      <p style="text-align: center; margin-top: 20px; color: #ff6b6b; font-weight: bold;">
+        🎂 İyi ki doğdun! 🎂
+      </p>
+      <p style="text-align: right; margin-top: 20px; font-style: italic; color: #666;">
+        -Esra Evrim
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const emojis = ["💖", "🎂", "🎉", "✨", "💫", "🎈", "🌟", "💕", "🎁", "🌺"];
+    const photos = [
+      "p1.jpeg",
+      "p2.jpg",
+      "p3.jpg",
+      "p4.jpg",
+      "p5.jpg",
+      "p6.jpg",
+      "p7.jpg",
+      "p8.jpg"
+    ];
+
+    let rainInterval;
+
+    /* YAĞMUR GÜNCEL FONKSİYON */
+    function createDrop(content) {
+      const drop = document.createElement("div");
+      drop.classList.add("rain");
+
+      if (content.endsWith(".jpg") || content.endsWith(".jpeg") || content.endsWith(".png")) {
+          const img = document.createElement("img");
+          img.src = content;
+          drop.appendChild(img);
+      } else {
+          drop.textContent = content;
+      }
+
+      drop.style.left = Math.random() * 100 + "vw";
+      drop.style.animationDuration = 4 + Math.random() * 3 + "s";
+      drop.style.top = "-150px"; // yukarıdan başlasın
+
+      document.getElementById("celebration").appendChild(drop);
+
+      setTimeout(() => {
+          if (drop.parentNode) {
+              drop.remove();
+          }
+      }, 8000);
+    }
+
+    function startRain() {
+      rainInterval = setInterval(() => {
+        const item = Math.random() < 0.7
+          ? emojis[Math.floor(Math.random() * emojis.length)]
+          : photos[Math.floor(Math.random() * photos.length)];
+        createDrop(item);
+      }, 300);
+    }
+
+    function openPresent() {
+      document.querySelector('.present-container').style.display = 'none';
+      document.getElementById('celebration').style.display = 'block';
+      setTimeout(() => {
+        startRain();
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
